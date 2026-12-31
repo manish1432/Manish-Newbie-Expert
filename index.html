@@ -253,6 +253,8 @@ nav a[aria-current=page] .ico{color:#04101a;background:#ffffffb0;border-color:#0
 .fm h2{margin:0 0 14px;font-size:1.15rem}.fm .row{display:flex;flex-wrap:wrap;gap:8px}
 .fm .row button{flex:1 1 110px;cursor:pointer;font:600 .9rem "Space Grotesk",sans-serif;color:var(--ink);background:#111d3a;border:1px solid var(--line);border-radius:16px;padding:12px 6px;transition:translate 0.21s,background-color 0.21s}
 .fm .row button i{display:block;font:normal 1.9rem sans-serif;margin-bottom:4px}
+.fm .row button i svg{display:block;width:46px;height:46px;margin:0 auto 5px;overflow:visible;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 5px 8px #0005)}
+.fm .row button i svg.solid{fill:color-mix(in srgb,currentColor 14%,transparent)}
 .fm .row button.done{border-color:var(--k)}.fm .row button.on{background:var(--k);color:#04101a;translate:0 -7px}
 .fm .track2{height:6px;margin:14px 0;border-radius:9px;background:#1b2748;overflow:hidden}.fm .track2 u{display:block;height:100%;background:var(--k);transition:width 0.30s}
 .fm p{margin:0 0 10px;min-height:3.3em}
@@ -2638,7 +2640,7 @@ let last;addEventListener('pointermove',e=>{const c=e.target.closest('.cards>div
 <script>
 (()=>{
 const F={
-home:['#5ee7ff','From code to customer',['💻|Code|A developer changes the shop on a laptop.','🌿|Git|The change is committed and pushed so it can be reviewed.','🏭|Pipeline|Jenkins tests the change and builds it.','🐳|Container|The app and its libraries are packaged as an image.','☸️|Cluster|Kubernetes runs several copies and replaces failed ones.','🛒|Customer|A shopper gets the new version.']],
+home:['#5ee7ff','From code to customer',['⌨️|Code|A developer changes the shop on a laptop.','⑂|Git|The change is committed and pushed so it can be reviewed.','⚙️|Pipeline|Jenkins tests the change and builds it.','▣|Container|The app and its libraries are packaged as an image.','⎈|Cluster|Kubernetes runs several copies and replaces failed ones.','◉|Customer|A shopper gets the new version.']],
 linux:['#4d9dff','How a web request travels on Linux',['🌍|Browser|A customer opens the shop.','🧱|Firewall|Only the allowed ports get through.','🚪|NGINX|The web server receives the request and passes it on.','⚙️|Service|systemd keeps the shop application running.','💾|Data|The app reads and saves data, which you back up.']],
 git:['#3fe0a0','How a change gets released',['✍️|Edit|You change files in the working folder.','📥|Add|git add stages what goes into the snapshot.','📸|Commit|git commit records it with a message.','☁️|Push|git push sends it to the shared repository.','🏭|Build|Jenkins runs the tests and builds.','🚀|Deploy|A passing build is released.']],
 docker:['#29d3f0','From Dockerfile to running container',['📝|Dockerfile|The recipe for the image.','🧱|Build|docker build turns the recipe into layers.','📦|Image|A fixed, shareable package.','🗄️|Registry|docker push stores it for other hosts.','🐳|Run|docker run starts a container from the image.','🐝|Swarm|A service keeps copies running across hosts.']],
@@ -2646,10 +2648,21 @@ k8s:['#a48bff','What happens after kubectl apply',['⌨️|Apply|You send the wa
 sec:['#ff6f9c','The VAPT cycle',['📝|Scope|Get written permission with targets and dates.','🔭|Discover|List what is exposed.','🧪|Assess|Scan for weaknesses.','🎯|Validate|Safely confirm which findings are real.','📊|Report|Rank findings by risk.','🔧|Fix|Patch or harden.','🔁|Retest|Prove the fix worked.']],
 library:['#ffc457','How to learn each lesson',['📖|Read|Understand the idea first.','⌨️|Practise|Type the commands in a lab.','💥|Break|Cause a fault on purpose, in the lab only.','🔍|Fix|Read the logs and repair it.','🔂|Repeat|Rebuild it without notes.']]};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const flowIcon=(label,fallback)=>{
+ const icons={
+  'Code':'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="8" width="34" height="26" rx="4" class="solid"/><path d="M7 29h34M15 38h18M21 34l-2 4M27 34l2 4"/><path d="m19 17-5 5 5 5M29 17l5 5-5 5"/></svg>',
+  'Git':'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="12" r="4" class="solid"/><circle cx="35" cy="12" r="4" class="solid"/><circle cx="24" cy="36" r="4" class="solid"/><path d="M13 16v10c0 6 11 6 11 6M35 16v5c0 5-11 5-11 11M24 32V22"/></svg>',
+  'Pipeline':'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="24" width="38" height="18" rx="3" class="solid"/><path d="M10 24v-8h8v8M22 24V10h8v14M34 24v-5h6v5M10 34h28M16 24v18M32 24v18"/></svg>',
+  'Container':'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32l-5 20H13z" class="solid"/><path d="M13 18l5-8h13l5 8M18 18v20M30 18v20M13 27h22M13 34h22"/><circle cx="21" cy="23" r="1.5"/><circle cx="27" cy="23" r="1.5"/></svg>',
+  'Cluster':'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" class="solid"/><circle cx="24" cy="24" r="3"/><circle cx="24" cy="7" r="3" class="solid"/><circle cx="39" cy="16" r="3" class="solid"/><circle cx="39" cy="32" r="3" class="solid"/><circle cx="24" cy="41" r="3" class="solid"/><circle cx="9" cy="32" r="3" class="solid"/><circle cx="9" cy="16" r="3" class="solid"/><path d="M24 10v4M36 18l-5 3M36 30l-5-3M24 38v-4M12 30l5-3M12 18l5 3"/></svg>',
+  'Customer':'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="13" r="7" class="solid"/><path d="M12 39c1-9 6-14 12-14s11 5 12 14z" class="solid"/><path d="M8 39h32M8 39l3-9M40 39l-3-9"/></svg>'
+ };
+ return icons[label]||fallback;
+};
 for(const [id,[k,title,steps]] of Object.entries(F)){
  const view=document.getElementById('v-'+id);if(!view)continue;
  const d=steps.map(t=>t.split('|')),el=document.createElement('div');el.className='fm';el.style.setProperty('--k',k);
- el.innerHTML='<h2>'+title+'</h2><div class="row">'+d.map(x=>'<button type="button"><i aria-hidden="true">'+x[0]+'</i>'+x[1]+'</button>').join('')+'</div><div class="track2"><u></u></div><p></p><button type="button" class="btn play"></button>';
+ el.innerHTML='<h2>'+title+'</h2><div class="row">'+d.map(x=>'<button type="button"><i aria-hidden="true">'+flowIcon(x[1],'<span>'+x[0]+'</span>')+'</i>'+x[1]+'</button>').join('')+'</div><div class="track2"><u></u></div><p></p><button type="button" class="btn play"></button>';
  const bs=[...el.querySelectorAll('.row button')],p=el.querySelector('p'),u=el.querySelector('u'),play=el.querySelector('.play');let n=0,on=!still;
  const show=i=>{n=i;bs.forEach((b,x)=>{b.classList.toggle('on',x===i);b.classList.toggle('done',x<i);b.setAttribute('aria-pressed',x===i)});p.textContent=(i+1)+'. '+d[i][2];u.style.width=(i+1)/d.length*100+'%'};
  const label=()=>play.textContent=on?'⏸ Pause':'▶ Play flow';
