@@ -130,7 +130,7 @@ figure.code{box-shadow:0 0 24px -10px var(--a)}
 #orb{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border-radius:50%;border:2px solid var(--a);cursor:pointer;z-index:15;font-size:1.6rem;background:radial-gradient(circle at 35% 30%,var(--a),var(--b) 55%,var(--p));animation:orb 2.4s ease-out infinite}
 @keyframes orb{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 70%,transparent)}100%{box-shadow:0 0 0 20px transparent}}
 #jv{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100% - 32px));max-height:60vh;overflow:auto;z-index:15;padding:16px;border-radius:18px;border:1px solid var(--a);background:var(--p);color:var(--ink);box-shadow:0 0 50px -12px var(--a)}
-#jv[hidden]{display:none}#jv input{width:100%;margin:8px 0}#jv small{color:var(--mut)}#jv .results a{display:block}
+#jv[hidden]{display:none}#jv input{width:100%;margin:8px 0}#jv small{color:var(--mut)}#jv .results a{display:block}#jv .voice-status{margin:8px 0;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--a) 10%,var(--p));font-size:.9rem;line-height:1.4}
 </style>
 <style>
 figure.code{background-color:#070d1d!important;color:#dbe8ff}figure.code pre,figure.code pre *,figure.code figcaption{color:#dbe8ff}
@@ -2495,20 +2495,86 @@ addEventListener('pointermove',e=>{
 </script>
 <button type="button" id="orb" aria-label="Open JARVIS assistant" aria-expanded="false"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="jarvis-ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ee7ff"/><stop offset=".55" stop-color="#8b6cff"/><stop offset="1" stop-color="#4ee6a0"/></linearGradient><radialGradient id="jarvis-core"><stop stop-color="#ffffff"/><stop offset=".25" stop-color="#5ee7ff"/><stop offset="1" stop-color="#8b6cff"/></radialGradient></defs><path class="hex" d="M32 5 55 18v28L32 59 9 46V18Z"/><circle class="r1" cx="32" cy="32" r="24"/><circle class="r2" cx="32" cy="32" r="19"/><circle cx="32" cy="32" r="10" fill="url(#jarvis-core)" opacity=".22"/><g class="eq"><path d="M20 27V37" style="animation-delay:-0.00s"/><path d="M26 22V42" style="animation-delay:-0.17s"/><path d="M32 19V45" style="animation-delay:-0.34s"/><path d="M38 22V42" style="animation-delay:-0.51s"/><path d="M44 27V37" style="animation-delay:-0.68s"/></g></svg><span class="orb-label">JARVIS</span></button>
 <div id="jv" role="dialog" aria-label="JARVIS assistant" hidden><b>JARVIS online</b><br><small>Offline helper that searches this course. Not a live AI model.</small>
-<input id="jq" type="search" placeholder="Ask about an error or topic" aria-label="Ask JARVIS"><button type="button" class="btn" id="mic">🎙️ Speak</button> <small id="jm" aria-live="polite"></small><div class="results" id="jr" aria-live="polite"></div></div>
+<input id="jq" type="search" placeholder="Ask about an error or topic" aria-label="Ask JARVIS"><button type="button" class="btn" id="mic">🎙️ Speak</button><p id="jm" class="voice-status" aria-live="polite"></p><div class="results" id="jr" aria-live="polite"></div></div>
 <script>
 (()=>{
 const g=i=>document.getElementById(i),orb=g('orb'),p=g('jv'),j=g('jq'),out=g('jr'),mic=g('mic');
+let lastHeard='';
+const speak=text=>{
+ if(!text||!window.speechSynthesis)return;
+ const utterance=new SpeechSynthesisUtterance(text.replace(/🤖|📘/g,'').trim());
+ const voices=speechSynthesis.getVoices();
+ const preferred=[
+  /David|Mark|Daniel|Alex|George|Guy|Ravi|Rishi|Arjun|Male/i,
+  /en-IN|en-GB|en-US/i
+ ];
+ const voice=voices.find(v=>preferred[0].test(v.name))||voices.find(v=>/en-IN/i.test(v.lang)&&!preferred[0].test(v.name))||voices.find(v=>preferred[1].test(v.lang));
+ if(voice)utterance.voice=voice;
+ utterance.lang=voice?.lang||'en-IN';
+ utterance.rate=.92;
+ utterance.pitch=.82;
+ utterance.volume=1;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(utterance);
+};
+const respond=text=>{
+ g('jm').textContent=(lastHeard?'I heard: "'+lastHeard+'". ':'')+text;
+ speak(text);
+};
 const show=v=>{p.hidden=!v;orb.setAttribute('aria-expanded',v);if(v)j.focus()};
 orb.onclick=()=>show(p.hidden);
 addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
 const ask=()=>{const q=g('q');q.value=j.value;q.dispatchEvent(new Event('input'));out.innerHTML=g('res').innerHTML};
-j.oninput=ask;out.onclick=e=>{if(e.target.closest('a'))show(false)};
+const command=raw=>{
+ const text=(raw||'').toLowerCase().replace(/^(hey\s+)?jarvis[, ]*/i,'').replace(/[?.!]$/,'').trim();
+ const routes=[
+  ['home',/\b(home|start|landing|top)\b/],
+  ['vm',/\b(vmware|virtualization|virtual machine|virtual machines)\b/],
+  ['linux',/\b(linux|ubuntu|operating system|os)\b/],
+  ['git',/\b(git|jenkins|cicd|ci cd|pipeline)\b/],
+  ['docker',/\b(docker|container|containerization)\b/],
+  ['k8s',/\b(kubernetes|k8s|cluster)\b/],
+  ['ans',/\b(ansible|automation)\b/],
+  ['ocp',/\b(openshift|ocp)\b/],
+  ['sec',/\b(security|vapt|vulnerability|security scan)\b/],
+  ['library',/\b(library|lessons|documentation)\b/],
+  ['about',/\b(about|profile|manish|projects)\b/]
+ ];
+ if(/\b(close|hide|exit)\b.*\b(assistant|jarvis|panel)\b|^(close|exit)$/.test(text)){respond('Closing the JARVIS panel.');show(false);return true}
+ if(/\b(open|show)\b.*\b(menu|navigation)\b|^(open menu|show menu)$/.test(text)){const toggle=document.querySelector('.menu-toggle');if(toggle&&getComputedStyle(toggle).display!=='none'){toggle.click();respond('Opening the navigation menu.')}else respond('The navigation menu is already visible.');return true}
+ if(/\b(close|hide)\b.*\b(menu|navigation)\b|^(close menu|hide menu)$/.test(text)){const shade=document.getElementById('menu-shade');if(shade&&!shade.hidden){shade.click();respond('Closing the navigation menu.')}else respond('The navigation menu is already closed.');return true}
+ if(/\b(open|show|go to|navigate to|take me to)\b/.test(text)){
+  for(const [hash,re] of routes){if(re.test(text)){const name={home:'the home page',vm:'VMware',linux:'Linux',git:'Git and CI/CD',docker:'Docker',k8s:'Kubernetes',ans:'Ansible',ocp:'OpenShift',sec:'security',library:'the course library',about:'the About page'}[hash];location.hash=hash;respond('Opening '+name+'.');return true}}
+ }
+ if(/\b(scroll|move)\b.*\b(top|up)\b|^(top|start of page)$/.test(text)){scrollTo({top:0,behavior:'smooth'});respond('Moving to the top of the page.');return true}
+ if(/\b(scroll|move)\b.*\b(bottom|down)\b|^(bottom|end of page)$/.test(text)){scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});respond('Moving to the bottom of the page.');return true}
+ if(/\b(pause|stop)\b.*\b(flow|animation|simulation|demo)\b|^(pause|stop)$/.test(text)){document.querySelectorAll('.fm .play').forEach(b=>{if(b.textContent.includes('Pause'))b.click()});respond('Pausing the animation.');return true}
+ if(/\b(play|resume|start)\b.*\b(flow|animation|simulation|demo)\b|^resume$/.test(text)){document.querySelectorAll('.fm .play').forEach(b=>{if(b.textContent.includes('Play'))b.click()});respond('Resuming the animation.');return true}
+ if(/\b(next|advance)\b.*\b(mission|lesson|screen|page)\b|^next$/.test(text)){const visible=document.querySelector('.view:not([hidden])');const link=visible?.querySelector('.pager a.go,.pager a[href*="-"]');if(link){link.click();respond('Moving to the next lesson.');}else respond('There is no next lesson on this page.');return true}
+ if(/\b(previous|back|prev)\b.*\b(mission|lesson|screen|page)\b|^(previous|back|prev)$/.test(text)){const visible=document.querySelector('.view:not([hidden])');const links=[...visible?.querySelectorAll('.pager a')||[]];const link=links.find(a=>/previous|prev|back|home/i.test(a.textContent));if(link){link.click();respond('Moving to the previous lesson.');}else respond('There is no previous lesson on this page.');return true}
+ if(/^(reload|refresh)( the)? page$/.test(text)){location.reload();return true}
+ if(/\b(open|show)\b.*\b(jarvis|assistant)\b|^jarvis$/.test(text)){show(true);respond('I am ready. Ask a course question or say a command, such as "open Linux."');return true}
+ return false;
+};
+j.oninput=()=>{const likelyCommand=/\b(open|show|go|navigate|take|scroll|move|top|bottom|pause|stop|play|resume|next|previous|back|close|hide|reload|refresh|menu|jarvis|home|linux|vmware|docker|kubernetes|openshift|ansible|security|library)\b/i.test(j.value);if(!likelyCommand)ask()};
+j.onkeydown=e=>{if(e.key==='Enter'){lastHeard=j.value.trim();const handled=command(j.value);if(!handled){ask();g('jm').textContent='Searching the course for "'+lastHeard+'".'}}};
+out.onclick=e=>{if(e.target.closest('a'))show(false)};
 const R=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!R){mic.hidden=true;return}
 mic.onclick=()=>{const r=new R();r.lang='en-IN';g('jm').textContent='Listening…';
-r.onresult=e=>{j.value=e.results[0][0].transcript.replace(/^(hey )?jarvis[, ]*/i,'').replace(/[?.!]$/,'');ask();const a=out.querySelector('a,p');if(a&&window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(a.textContent.replace('🤖','').replace('📘','')))};
-r.onerror=()=>g('jm').textContent='I could not hear that. You can type instead.';
+r.onresult=e=>{
+ const transcript=e.results[0][0].transcript.replace(/[?.!]$/,'').trim();
+ j.value=transcript;
+ lastHeard=transcript;
+ const handled=command(transcript);
+ if(!handled){
+  ask();
+  const a=out.querySelector('a,p');
+  if(a){g('jm').textContent='I heard: "'+transcript+'". Here is a course result: '+a.textContent;speak('I found a course result. Please read the result shown on screen.')}
+  else{g('jm').textContent='I heard: "'+transcript+'", but could not find a matching course lesson. Try Linux, Docker, or Kubernetes.';speak('I could not find a matching lesson. Try Linux, Docker, or Kubernetes.')}
+ }
+};
+r.onerror=e=>{g('jm').textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone access is blocked. Allow microphone access in your browser settings, then try again.':e.error==='no-speech'?'I did not hear anything. Try speaking a little closer to the microphone.':'I could not hear that clearly. You can type your question instead.'};
 r.onend=()=>{if(g('jm').textContent==='Listening…')g('jm').textContent=''};r.start()};
 })();
 </script>
