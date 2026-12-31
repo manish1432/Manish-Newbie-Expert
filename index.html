@@ -2718,6 +2718,12 @@ main,.top,nav{padding-left:clamp(14px,3vw,48px);padding-right:clamp(14px,3vw,48p
 @media(min-width:1300px){#v-home .hero{grid-template-columns:minmax(330px,.6fr) minmax(0,1.4fr);min-height:calc(100vh - 170px)}}
 .track{gap:28px}
 </style>
+<style>
+#cubes{z-index:1}
+#v-home .hero{position:relative;z-index:2;background:transparent;backdrop-filter:none}
+#v-home .hero>div{position:relative;z-index:2}
+#v-home .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px 260px at 12% 20%,color-mix(in srgb,var(--a) 16%,transparent),transparent),radial-gradient(420px 260px at 90% 80%,color-mix(in srgb,var(--b) 18%,transparent),transparent)}
+</style>
 <style>#v-home .steps>div:nth-child(5),#v-home .map>a:nth-child(5){--c:#ffb13d}#v-home .steps>div:nth-child(6),#v-home .map>a:nth-child(6){--c:#ff6a3d}#v-home .steps>div:nth-child(7),#v-home .map>a:nth-child(7){--c:#ff5d8f}@media(min-width:1100px){main .steps{flex-wrap:nowrap}main .steps>div{flex:1 1 0;min-width:0}}</style>
 <style>#v-home .fm{background:transparent!important;backdrop-filter:none;box-shadow:none}#v-home .steps>div:nth-child(1),#v-home .map>a:nth-child(1){--c:#9be15d}#v-home .steps>div:nth-child(2),#v-home .map>a:nth-child(2){--c:#2b8cff}#v-home .steps>div:nth-child(3),#v-home .map>a:nth-child(3){--c:#22c98a}#v-home .steps>div:nth-child(4),#v-home .map>a:nth-child(4){--c:#19c3e6}#v-home .steps>div:nth-child(5),#v-home .map>a:nth-child(5){--c:#8b6cff}#v-home .steps>div:nth-child(6),#v-home .map>a:nth-child(6){--c:#ffb13d}#v-home .steps>div:nth-child(7),#v-home .map>a:nth-child(7){--c:#ff6a3d}#v-home .steps>div:nth-child(8),#v-home .map>a:nth-child(8){--c:#ff5d8f}#v-home .steps>div:nth-child(9),#v-home .map>a:nth-child(9){--c:#ffc457}</style>
 <style>
