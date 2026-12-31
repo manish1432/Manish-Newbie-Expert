@@ -2686,6 +2686,21 @@ input,select,textarea{border-radius:4px 12px}
 .om .bx.on::before{background:#8ff8ff}.om .bx.on::after{background:#6c46c9}
 .om .row3+.row3::before{top:-28px;height:20px;border-left:3px dashed #4ee6a0;animation:drop .6s linear infinite}
 @keyframes drop{50%{opacity:.3;translate:0 3px}}
+.om .bx{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:125px;padding:8px 6px 12px;border:0;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--k,#5ee7ff) 18%,#101d3b),#080f20)!important;box-shadow:0 18px 38px -24px #000,0 0 24px -18px var(--k,#5ee7ff)!important;transform-style:preserve-3d;transition:transform .22s,filter .22s}
+.om .bx::before,.om .bx::after{display:none}
+.om .bx .infra-art{width:min(105px,90%);height:82px;margin:-4px auto 2px;overflow:visible;transform:none}
+.om .bx span{position:relative;z-index:2;padding:4px 10px;border:1px solid #ffffff26;border-radius:99px;background:#071126cc;font-size:clamp(.65rem,2.1vw,.82rem);line-height:1.2;opacity:1!important;animation:none!important;filter:none!important;transform:none!important}
+.om .bx.on{background:linear-gradient(160deg,color-mix(in srgb,var(--k,#5ee7ff) 28%,#101d3b),#080f20)!important;transform:none}
+.om .bx.on .infra-art{transform:none}
+@media(max-width:600px){.om .bx{min-height:105px}.om .bx .infra-art{height:66px}.om .row3{gap:8px;margin-bottom:24px}}
+.om .stage3{height:auto;min-height:300px;perspective:900px;border-top:3px solid color-mix(in srgb,var(--k,#5ee7ff) 65%,transparent);box-shadow:inset 0 0 45px -30px var(--k,#5ee7ff)}
+.om .row3{position:relative;transform:rotateX(5deg);transform-style:preserve-3d}
+.om .bx{overflow:visible;border:1px solid color-mix(in srgb,var(--k,#5ee7ff) 55%,#ffffff)!important;border-radius:10px!important;background:linear-gradient(145deg,color-mix(in srgb,var(--k,#5ee7ff) 38%,#18284c),#081126 72%)!important;box-shadow:12px 16px 28px -18px #000,0 0 22px -14px var(--k,#5ee7ff),inset 0 1px 0 #ffffff55!important;transform:translateZ(18px) rotateY(-4deg)}
+.om .bx::before{display:block;left:100%;right:auto;top:8px;bottom:-1px;width:14px;height:auto;background:linear-gradient(90deg,color-mix(in srgb,var(--k,#5ee7ff) 55%,#10192f),#080f20);border:1px solid color-mix(in srgb,var(--k,#5ee7ff) 45%,#ffffff);border-radius:0 7px 7px 0;transform:skewY(-38deg);transform-origin:left top}
+.om .bx::after{display:block;left:8px;right:-1px;top:100%;bottom:auto;width:auto;height:13px;background:linear-gradient(180deg,color-mix(in srgb,var(--k,#5ee7ff) 48%,#10192f),#080f20);border:1px solid color-mix(in srgb,var(--k,#5ee7ff) 45%,#ffffff);border-radius:0 0 7px 7px;transform:skewX(-38deg);transform-origin:left top}
+.om .bx.on{transform:translateZ(30px) rotateY(-4deg)!important}
+.om .bx span{border-radius:8px;box-shadow:0 8px 18px -12px #000;color:#eef3ff!important}
+@media(max-width:600px){.om .stage3{min-height:260px}.om .row3{transform:none}.om .bx{transform:none}.om .bx.on{transform:translateY(-3px)!important}.om .bx::before,.om .bx::after{display:none}}
 .about .hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
 .about .hero::before{content:none}
 .about .profile-photo{width:180px;height:180px;flex:0 0 180px;object-fit:cover;object-position:center 28%;border:3px solid var(--a);border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 0 36px -8px var(--a),0 0 28px -10px var(--b)}
@@ -2699,8 +2714,15 @@ input,select,textarea{border-radius:4px 12px}
 </style>
 <script>
 const IM=[[/vcenter|installer/i,'🎛️'],[/datastore|array|vsan|boot disk|vm disk/i,'💾'],[/switch|nic|path|port group/i,'🔀'],[/snapshot/i,'📸'],[/^vm|^web|new vm|template/i,'💻'],[/esxi|host|physical/i,'🖥️'],[/iso/i,'💿'],[/ntp/i,'⏱️'],[/key|secret|vault|oauth|ldap/i,'🔐'],[/db|etcd|disk|volume|storage|registry|backup|copy/i,'🗄️'],[/pod|image|boot|venv/i,'📦'],[/control|worker|web\d|node|server/i,'🖥️'],[/user|admin|developer|viewer|on-call|browser/i,'👤'],[/route|service|dns|balancer|router|network/i,'🌐'],[/security|scc|admission|scan/i,'🛡️'],[/git|pipeline|build/i,'🔀'],[/playbook|config|template|yml|inventory|_vars/i,'📄'],[/prometheus|monitor|alert|console|fact|capacity/i,'📊']],ic=n=>(IM.find(x=>x[0].test(n))||[0,'⚙️'])[1];
+let infraArtId=0;
+const infraArt=n=>{
+ const uid='infra-art-'+infraArtId++;
+ const kind=/physical|server|control|worker|node/i.test(n)?'server':/vm|virtual/i.test(n)?'vm':/esxi/i.test(n)?'hypervisor':/router|dns|balancer/i.test(n)?'router':'server';
+ const icon=kind==='vm'?'<rect x="24" y="19" width="72" height="48" rx="5"/><path d="M37 72h46M60 67v5M32 57h56"/><circle cx="68" cy="35" r="3"/>':kind==='router'?'<rect x="20" y="30" width="80" height="37" rx="8"/><path d="M35 67v9M85 67v9M31 48h58M38 39h24"/><circle cx="83" cy="39" r="3"/>':'<path d="M23 18h74l-10 12H13z"/><path d="M13 30h74v50H13z"/><path d="M87 30l10-12v50L87 80z"/><path d="M22 43h56M22 56h56M22 69h56"/><circle cx="72" cy="36" r="2"/><circle cx="72" cy="49" r="2"/><circle cx="72" cy="62" r="2"/>';
+ return '<svg class="infra-art" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="'+uid+'-face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55efff"/><stop offset=".55" stop-color="#5879f7"/><stop offset="1" stop-color="#bb70ff"/></linearGradient></defs><ellipse cx="60" cy="91" rx="42" ry="7" opacity=".35" fill="#000"/><g fill="url(#'+uid+'-face)" stroke="#a7fbff" stroke-width="1.2">'+icon+'</g><g fill="none" stroke="#7ef7ff" stroke-width="1.2" opacity=".8">'+(kind==='server'?'<path d="M24 43h58M24 56h58M24 69h58"/>':'')+'</g></svg>';
+};
 document.querySelectorAll('.om').forEach(m=>{const li=[...m.querySelectorAll('li')],st=document.createElement('div');st.className='stage3';
-st.innerHTML=m.dataset.m.split('|').map(r=>'<div class="row3">'+r.split(',').map(n=>'<div class="bx" data-n="'+n+'"><i aria-hidden="true">'+ic(n)+'</i>'+n+'</div>').join('')+'</div>').join('');
+st.innerHTML=m.dataset.m.split('|').map(r=>'<div class="row3">'+r.split(',').map(n=>'<div class="bx" data-n="'+n+'">'+infraArt(n)+'<span>'+n+'</span></div>').join('')+'</div>').join('');
 const b=document.createElement('button');b.type='button';b.className='btn';m.prepend(st);m.append(b);
 let n=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const show=i=>{n=i;const lit=li[i].dataset.on.split(',');li.forEach((l,x)=>l.classList.toggle('on',x===i));st.querySelectorAll('.bx').forEach(x=>x.classList.toggle('on',lit.includes(x.dataset.n)))},label=()=>b.textContent=on?'⏸ Pause':'▶ Play';
@@ -2729,6 +2751,23 @@ main{position:relative;z-index:2}
 #v-home .hero .tower{position:relative;z-index:3}
 #v-home .hero canvas{z-index:0}
 #v-home .hero .tower svg{position:relative;z-index:3}
+</style>
+<style>
+.cl3 .stage{height:350px;border:1px solid color-mix(in srgb,var(--k) 36%,#27345a);background:radial-gradient(circle at 50% 18%,color-mix(in srgb,var(--k) 22%,transparent),transparent 38%),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/28px 28px,#060b1c}
+.cl3 .floor{perspective:900px;transform:rotateX(7deg)}
+.cl3 .src{top:20px;z-index:3;padding:9px 22px;border:1px solid #ffffff55;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 78%,#fff),var(--k));box-shadow:0 10px 28px -10px var(--k),inset 0 1px 0 #ffffff55}
+.cl3 .nd{top:43%;height:118px;width:calc(100% / var(--n) - 14px);max-width:145px;transform:translateX(-50%) rotateY(-7deg);transform-style:preserve-3d}
+.cl3 .nd span{min-height:118px;padding:16px 6px 24px;border:1px solid color-mix(in srgb,var(--k) 70%,#ffffff);border-radius:13px;background:linear-gradient(145deg,color-mix(in srgb,var(--k) 52%,#18284c),#0b1329 72%);box-shadow:14px 18px 30px -18px #000,0 0 24px -12px var(--k),inset 0 1px 0 #ffffff55;transform:translateZ(22px);font-size:clamp(.68rem,1.7vw,.88rem)}
+.cl3 .nd span::before{top:-7px;width:12px;height:12px;margin-left:-6px;border:2px solid #071025;background:var(--k);box-shadow:0 0 14px var(--k)}
+.cl3 .nd span::after{bottom:7px;width:8px;height:8px;margin-left:-4px;box-shadow:0 0 12px currentColor}
+.cl3 .nd i{height:44px;line-height:44px;margin-top:18px;border-radius:9px;background:linear-gradient(135deg,#071126cc,#101d3b);font-size:clamp(.9rem,2.8vw,1.35rem)}
+.cl3 .nd b{display:block;top:8px;height:calc(100% - 8px);width:18px;border:1px solid color-mix(in srgb,var(--k) 70%,#ffffff);background:linear-gradient(90deg,var(--k),#0b1329);opacity:.82}
+.cl3 .nd b.l{left:100%;transform:skewY(-32deg);transform-origin:left top}
+.cl3 .nd b.r{left:-18px;transform:skewY(32deg);transform-origin:right top}
+.cl3 .nd em{display:block;left:0;top:-18px;width:100%;height:18px;border:1px solid color-mix(in srgb,var(--k) 70%,#ffffff);background:linear-gradient(135deg,var(--k),#22386b);transform:skewX(-32deg);opacity:.78}
+.cl3 .nd.down span{background:linear-gradient(145deg,#6b1d3d,#1c1027);border-color:var(--bad);box-shadow:0 0 24px -12px var(--bad)}
+.cl3 .cab path{stroke-width:2.2;opacity:.72}
+@media(max-width:600px){.cl3 .stage{height:300px}.cl3 .nd{top:45%;height:96px;width:calc(100% / var(--n) - 8px)}.cl3 .nd span{min-height:96px;padding-top:12px}.cl3 .nd i{height:36px;line-height:36px;margin-top:12px}.cl3 .nd b,.cl3 .nd em{display:none}}
 </style>
 <style>#v-home .steps>div:nth-child(5),#v-home .map>a:nth-child(5){--c:#ffb13d}#v-home .steps>div:nth-child(6),#v-home .map>a:nth-child(6){--c:#ff6a3d}#v-home .steps>div:nth-child(7),#v-home .map>a:nth-child(7){--c:#ff5d8f}@media(min-width:1100px){main .steps{flex-wrap:nowrap}main .steps>div{flex:1 1 0;min-width:0}}</style>
 <style>#v-home .fm{background:transparent!important;backdrop-filter:none;box-shadow:none}#v-home .steps>div:nth-child(1),#v-home .map>a:nth-child(1){--c:#9be15d}#v-home .steps>div:nth-child(2),#v-home .map>a:nth-child(2){--c:#2b8cff}#v-home .steps>div:nth-child(3),#v-home .map>a:nth-child(3){--c:#22c98a}#v-home .steps>div:nth-child(4),#v-home .map>a:nth-child(4){--c:#19c3e6}#v-home .steps>div:nth-child(5),#v-home .map>a:nth-child(5){--c:#8b6cff}#v-home .steps>div:nth-child(6),#v-home .map>a:nth-child(6){--c:#ffb13d}#v-home .steps>div:nth-child(7),#v-home .map>a:nth-child(7){--c:#ff6a3d}#v-home .steps>div:nth-child(8),#v-home .map>a:nth-child(8){--c:#ff5d8f}#v-home .steps>div:nth-child(9),#v-home .map>a:nth-child(9){--c:#ffc457}</style>
