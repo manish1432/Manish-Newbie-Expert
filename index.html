@@ -2739,6 +2739,20 @@ input,select,textarea{border-radius:4px 12px}
 .about .hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
 .about .hero::before{content:none}
 .about .profile-photo{width:180px;height:180px;flex:0 0 180px;object-fit:cover;object-position:center 28%;border:3px solid var(--a);border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 0 36px -8px var(--a),0 0 28px -10px var(--b)}
+.about .pjs{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.about .pj{overflow:hidden;border:1px solid color-mix(in srgb,var(--c,var(--a)) 42%,var(--line));border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--c,var(--a)) 16%,var(--p)),var(--p) 65%)}
+.about .pj.main{grid-column:auto}
+.about .pj .shot{height:155px;gap:12px;border-bottom:1px solid color-mix(in srgb,var(--c,var(--a)) 28%,var(--line));background:radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c,var(--a)) 35%,transparent),transparent 68%)}
+.about .pj .shot i{width:54px;height:54px;font-size:1.55rem;border:1px solid color-mix(in srgb,var(--c,var(--a)) 65%,#fff);background:#071126aa;box-shadow:0 12px 24px -12px var(--c,var(--a))}
+.about .pj>div:last-child{padding:18px}
+.about .pj h3{margin:4px 0 10px;font-size:1.35rem}
+.about .pj p{margin:8px 0}
+.about .pj .chips{margin:14px 0}
+.about .pj details{padding:10px;border:1px solid var(--line);border-radius:12px;background:#07112666}
+.about .pj details ul{gap:7px}
+.about .pj details li{padding:9px 10px;border-left-color:var(--c,var(--a));background:#111d3a88}
+.about .pj .btn{margin-top:8px}
+@media(max-width:980px){.about .pjs{grid-template-columns:1fr}.about .pj.main{grid-column:auto}}
 @media(max-width:600px){.about .hero{justify-content:center;text-align:center}.about .profile-photo{width:150px;height:150px;flex-basis:150px}.about .hero>div{min-width:100%}}
 .about .motto{font:700 clamp(1.15rem,3.4vw,1.8rem)/1.35 "Chakra Petch",sans-serif;margin:8px 0;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .about .hero>div{flex:1;min-width:240px}.about .hero h1{margin:0}
