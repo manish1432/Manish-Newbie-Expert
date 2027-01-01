@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   actionlint:
-    name: Validate GitHub Actions workflows
+    name: yaml-validation.yml
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
