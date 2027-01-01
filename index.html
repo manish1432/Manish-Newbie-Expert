@@ -275,6 +275,48 @@ main .steps{display:flex;flex-wrap:wrap}main .steps>div{flex:1 1 120px}
 #v-library details:hover{translate:10px 0;box-shadow:0 0 30px -10px var(--a)}
 details[open]>*:not(summary){animation:rise .5s backwards}
 .spec>span{animation:float 4s ease-in-out infinite}
+#v-library .cert-hub{position:relative;isolation:isolate;overflow:hidden;margin:26px 0 38px;padding:clamp(18px,3vw,32px);border:1px solid color-mix(in srgb,var(--a) 44%,var(--line));border-radius:8px 28px;background:radial-gradient(ellipse at 95% 0,color-mix(in srgb,var(--b) 20%,transparent),transparent 48%),linear-gradient(145deg,color-mix(in srgb,var(--p) 94%,var(--a)),var(--p) 64%,color-mix(in srgb,var(--p) 90%,var(--b)));box-shadow:0 20px 60px -35px var(--a)}
+#v-library .cert-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--ok);font-size:.72rem;font-weight:900;letter-spacing:.12em}
+#v-library .cert-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+#v-library .cert-hub>h2{max-width:22ch;margin:12px 0 8px;font-size:clamp(1.55rem,4vw,2.4rem)}
+#v-library .cert-hub>p{max-width:78ch;color:var(--mut)}
+#v-library .cert-notice{margin:18px 0;padding:13px 16px;border:1px solid color-mix(in srgb,var(--warn) 42%,var(--line));border-left:4px solid var(--warn);border-radius:10px;background:color-mix(in srgb,var(--warn) 8%,var(--p));font-size:.88rem}
+#v-library .cert-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:10px;margin:20px 0}
+#v-library .cert-path{display:flex;min-height:112px;flex-direction:column;justify-content:space-between;gap:8px;padding:14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--p2) 80%,transparent);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+#v-library .cert-path:hover{transform:translateY(-3px);border-color:var(--a);box-shadow:0 12px 26px -18px var(--a)}
+#v-library .cert-path b{font-size:.96rem}#v-library .cert-path span{color:var(--mut);font-size:.8rem;line-height:1.45}
+#v-library .cert-hub h3{margin:24px 0 10px}
+#v-library .cert-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#v-library .cert-flow>div{min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--p)}
+#v-library .cert-flow b{display:block;color:var(--a);font-size:.9rem}
+#v-library .cert-flow span{display:block;margin-top:4px;color:var(--mut);font-size:.79rem;line-height:1.45}
+#v-library .cert-plan{width:100%;margin:18px 0;border-collapse:collapse}
+#v-library .cert-plan th{color:var(--a)}
+#v-library .cert-plan th,#v-library .cert-plan td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+#v-library .cert-module{scroll-margin-top:85px}
+#v-library .cert-module>summary{padding:4px 0}
+#v-library .cert-module h3{color:var(--a)}
+#v-library .cert-answer{margin:12px 0;padding:12px 14px;border:1px solid color-mix(in srgb,var(--b) 42%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--b) 7%,var(--p))}
+#v-library .cert-answer>summary{color:var(--a)}
+#v-library .cert-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#v-library .cert-links a{display:inline-block;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--p2);text-decoration:none;font-size:.82rem}
+#v-library .cert-links a:hover{border-color:var(--a)}
+#v-ans .automation-panel{margin:16px 0;padding:clamp(14px,2.5vw,22px);border:1px solid color-mix(in srgb,var(--a) 38%,var(--line));border-radius:8px 22px;background:radial-gradient(80% 80% at 100% 0,color-mix(in srgb,var(--b) 12%,transparent),transparent),linear-gradient(145deg,color-mix(in srgb,var(--p) 94%,var(--a)),var(--p))}
+#v-ans .automation-panel h3{margin:6px 0 10px;color:var(--a)}
+#v-ans .automation-panel p:last-child{margin-bottom:0}
+#v-ans .automation-model-note{margin:8px 0 12px;color:var(--mut);font-size:.82rem}
+#v-ans #ans-terraform{--a:#5ee7ff}
+#v-ans #ans-salt{--a:#ff9b5e}
+#v-ans #ans-puppet{--a:#ff7b9c}
+#v-ans .automation-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#v-ans .automation-links a{display:inline-block;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--p2);text-decoration:none;font-size:.82rem}
+#v-ans .automation-links a:hover{border-color:var(--a)}
+#v-ans .automation-panel .t{max-width:100%;overflow-x:auto}
+#v-ans .automation-compare{width:100%;margin:14px 0;border-collapse:collapse}
+#v-ans .automation-compare th,#v-ans .automation-compare td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+#v-ans .automation-compare th{color:var(--a)}
+@media(max-width:700px){#v-library .cert-flow{grid-template-columns:repeat(2,minmax(0,1fr))}#v-library .cert-plan{display:block;overflow-x:auto;white-space:normal}}
+@media(max-width:420px){#v-library .cert-flow{grid-template-columns:minmax(0,1fr)}#v-library .cert-path{min-height:92px}#v-library .cert-plan th,#v-library .cert-plan td{min-width:125px}}
 </style>
 <style>
 body{background-image:none!important}
@@ -2935,6 +2977,13 @@ lessons_learned:</pre></figure>
   card.innerHTML='<i aria-hidden="true">◈</i><b>Nutanix CE</b><small>Build and operate a simulated learning cluster</small><small>10 missions · lab only</small><div class="bar"><u style="width:0"></u></div>';
   map.append(card);
  }
+ if(map&&!map.querySelector('a[href="#lib-cert-itil"]')){
+  const card=document.createElement('a');
+  card.href='#lib-cert-itil';
+  card.innerHTML='<i aria-hidden="true">🧭</i><span class="map-state">CERTIFICATION SPOTLIGHT</span><b>ITIL</b><small>Build service-management skills across incidents, change and continual improvement.</small><small>Open the ITIL Foundation study guide →</small>';
+  const automation=map.querySelector('a[href="#ans"]');
+  if(automation)automation.after(card);else map.append(card);
+ }
  const menu=document.querySelector('#main-menu');
  const securityGroup=[...document.querySelectorAll('.menu-group')].find(group=>group.querySelector('.menu-category')?.textContent.includes('Security'));
  if(menu&&!menu.querySelector('.menu-group[data-course="lifecycle"]')){
@@ -3231,6 +3280,398 @@ sudo dnf update --security</pre></figure>
 </script>
 </div></div></section>
 </main>
+<template id="automation-tools">
+<article class="mission" id="ans-terraform" data-track="Automation">
+<small>🏗️ Automation · mission 12 of 14</small><h2>Terraform: provision infrastructure as code</h2>
+<div class="ticket"><i aria-hidden="true">T</i><div><small>Platform engineering · infrastructure request</small>Create a reviewable network and storage resource for the NovaMart lab. No one should click through an undocumented build.</div></div>
+<p><strong>What Terraform does:</strong> Terraform is declarative infrastructure as code. Configuration describes the desired resources; providers translate that configuration into API operations. Terraform compares configuration with state and observed infrastructure, proposes a plan, then applies the approved dependency graph. It is primarily for provisioning and lifecycle management, not for repeatedly configuring every package inside each guest OS.</p>
+<div class="automation-panel"><h3>Architecture · source to managed infrastructure</h3><p>Keep reusable modules and environment inputs in version control. A CI runner uses short-lived, least-privilege cloud identity to initialize providers, validate and plan. Reviewers approve the plan; the runner applies that exact saved plan through provider APIs. Remote state records resource identity and dependencies, while locking prevents concurrent writers. Split state by ownership and lifecycle; use separate credentials and approval boundaries for production.</p></div>
+<p class="automation-model-note">Interactive isometric architecture: select a workflow step to highlight its components, or pause the animation to explore. This is a browser-side illustration, not a live cloud connection.</p>
+<div class="om" data-m="Git,Pull request|CI runner|Terraform CLI,Provider plugins|Plan,Policy review|Cloud API|VPC,VM,Storage|Remote state,Lock"><ol>
+<li data-on="Git,Pull request"><b>1 · Review configuration</b>. Change HCL and module inputs through a pull request; check provider and module versions.</li>
+<li data-on="CI runner,Terraform CLI,Provider plugins"><b>2 · Initialize and validate</b>. <code>terraform init</code> installs locked providers; formatting and validation catch structural errors.</li>
+<li data-on="Plan,Policy review,Remote state,Lock"><b>3 · Preview safely</b>. Terraform reads state under a lock and creates a plan. Review replacements, deletions, cost and policy before approval.</li>
+<li data-on="Cloud API,VPC,VM,Storage"><b>4 · Apply the approved plan</b>. Provider APIs create or change resources in dependency order; the state is updated.</li>
+<li data-on="Remote state,Lock,CI runner"><b>5 · Verify and observe</b>. Check outputs, cloud health, drift and audit logs. Save plan and run evidence in approved, access-controlled storage.</li>
+</ol></div>
+<h3>Practical example · encrypted, private S3 bucket</h3>
+<p>This example creates an S3 bucket with public access blocked and server-side encryption enabled. Replace the example bucket name with a globally unique lab name and use an authorized, least-privilege AWS identity. Cloud resources can incur charges; check pricing and remove the lab when finished.</p>
+<figure class="code"><figcaption><span>main.tf · illustrative AWS resource configuration</span><button type="button">Copy</button></figcaption><pre>terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.0, &lt; 7.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+variable "aws_region" {
+  type    = string
+  default = "ap-south-1"
+}
+
+variable "bucket_name" {
+  type        = string
+  description = "Globally unique name for this disposable lab bucket"
+}
+
+resource "aws_s3_bucket" "assets" {
+  bucket = var.bucket_name
+}
+
+resource "aws_s3_bucket_public_access_block" "assets" {
+  bucket                  = aws_s3_bucket.assets.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "assets" {
+  bucket = aws_s3_bucket.assets.id
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}</pre></figure>
+<figure class="code"><figcaption><span>review before apply · commands require AWS CLI identity and Terraform CLI</span><button type="button">Copy</button></figcaption><pre>aws sts get-caller-identity
+terraform init
+terraform fmt -check
+terraform validate
+terraform plan -out=tfplan -var="bucket_name=novamart-lab-replace-this"
+terraform show tfplan
+# After a human reviews the plan:
+terraform apply tfplan
+# Lab cleanup only, after verifying the target workspace and account:
+terraform destroy -var="bucket_name=novamart-lab-replace-this"</pre></figure>
+<h3>Production state and release workflow</h3>
+<ul><li>Bootstrap the remote state bucket separately; enable versioning, encryption, restricted access and state locking. For an S3 backend, use <code>use_lockfile = true</code> when supported by the selected Terraform version.</li><li>Keep backend configuration free of embedded credentials. Use the platform’s workload identity or standard credential chain, and give the runner only the permissions it needs.</li><li>State and saved plans can contain secrets. Never commit them to Git or publish them as unrestricted CI artifacts. Protect state backups and rehearse recovery.</li><li>Use <code>terraform plan -out</code>, enforce review/approval and apply the same saved plan. A fresh plan is required if the configuration or state changes after review.</li><li>Run drift checks and change windows. Do not use <code>-target</code> or manual state edits as routine repair shortcuts.</li></ul>
+<div class="automation-panel"><h3>Where Ansible fits</h3><p>Terraform can create the VM, network and storage; Ansible can then configure the operating system and application over SSH. Keep ownership boundaries clear so two tools do not continuously fight over the same setting. Terraform plans and lifecycle changes should be reviewed separately from configuration-management runs.</p></div>
+<div class="automation-links"><a href="https://developer.hashicorp.com/terraform/intro" target="_blank" rel="noopener">Terraform architecture and workflow ↗</a><a href="https://developer.hashicorp.com/terraform/language/backend/s3" target="_blank" rel="noopener">S3 backend, state and locking ↗</a><a href="https://developer.hashicorp.com/terraform/tutorials/aws-get-started" target="_blank" rel="noopener">Official AWS lab tutorials ↗</a></div>
+<div class="pager"><a class="btn" href="#ans-prod">← Previous</a><button type="button" class="complete"></button><a class="btn go" href="#ans-salt">Next: Salt →</a></div>
+</article>
+<article class="mission" id="ans-salt" data-track="Automation">
+<small>🧂 Automation · mission 13 of 14</small><h2>Salt: event-driven remote execution and desired state</h2>
+<div class="ticket"><i aria-hidden="true">S</i><div><small>Operations · configuration drift alert</small>Keep the web fleet consistent, run a safe test first, and prove which minions changed.</div></div>
+<p><strong>How Salt works:</strong> In the common master/minion architecture, minions establish trusted relationships with a Salt master. The master publishes remote-execution jobs; minions retrieve assigned state files and pillar data, converge resources through Salt state modules, and return results. The event bus carries job and system events. Salt SSH is a distinct agentless mode; do not confuse it with the standard minion transport.</p>
+<div class="automation-panel"><h3>Architecture · control plane to fleet</h3><p>Version-controlled SLS files describe desired state. The master authenticates minion keys, maps grains/targets through <code>top.sls</code>, serves state files and protected Pillar data, and dispatches jobs. Minions apply package, file and service states locally and return results. Restrict Salt’s required network ports to management networks, review key fingerprints before accepting minions, and separate secrets into protected Pillar sources.</p></div>
+<p class="automation-model-note">Interactive isometric architecture: choose a numbered workflow step to illuminate the matching controller, files and managed nodes. Pause the animation to inspect; the model does not connect to a Salt environment.</p>
+<div class="om" data-m="Git,SLS,top.sls|Salt Master|Event bus,Key trust|Fileserver,Pillar|Minion web01,Minion web02|Package,File,Service"><ol>
+<li data-on="Git,SLS,top.sls"><b>1 · Author and review</b>. Keep state files, environment mappings and test data in version control.</li>
+<li data-on="Salt Master,Event bus,Key trust"><b>2 · Trust and target</b>. Review pending minion keys, accept only known hosts, and target a small canary group.</li>
+<li data-on="Fileserver,Pillar"><b>3 · Resolve inputs</b>. The master serves SLS files and authorized Pillar values; grains and <code>top.sls</code> select applicable states.</li>
+<li data-on="Minion web01,Minion web02,Package,File,Service"><b>4 · Test, then converge</b>. Minions compare actual resources to desired state and report planned/actual changes.</li>
+<li data-on="Event bus,Salt Master,Minion web01,Minion web02"><b>5 · Review results</b>. Check each return, failed minion and event; expand from canary to staged groups only after validation.</li>
+</ol></div>
+<h3>Practical example · install and run NGINX with Salt States</h3>
+<p>Create <code>/srv/salt/top.sls</code> and <code>/srv/salt/webserver.sls</code> on the master. Package, service and document-root names differ across distributions; adapt the state and test on the exact target OS.</p>
+<figure class="code"><figcaption><span>/srv/salt/top.sls</span><button type="button">Copy</button></figcaption><pre>base:
+  'web*':
+    - webserver</pre></figure>
+<figure class="code"><figcaption><span>/srv/salt/webserver.sls</span><button type="button">Copy</button></figcaption><pre>nginx-package:
+  pkg.installed:
+    - name: nginx
+
+novamart-index:
+  file.managed:
+    - name: /var/www/html/index.html
+    - contents: |
+        NovaMart lab web node
+    - require:
+      - pkg: nginx-package
+
+nginx-service:
+  service.running:
+    - name: nginx
+    - enable: true
+    - require:
+      - pkg: nginx-package
+    - watch:
+      - file: novamart-index</pre></figure>
+<figure class="code"><figcaption><span>controlled run · accept keys only after verifying minion identity</span><button type="button">Copy</button></figcaption><pre>sudo salt-key -L
+sudo salt-key -a web01
+sudo salt 'web*' test.ping
+sudo salt 'web*' state.apply webserver test=True
+# Review each proposed change and target before applying:
+sudo salt 'web*' state.apply webserver</pre></figure>
+<div class="automation-panel"><h3>Production guardrails</h3><p>Keep high-risk states out of broad wildcard runs until tested. Use environments and reviewed top files, scoped Pillar access, key rotation, a canary, maintenance windows and output retention. A successful Salt job only proves the state run returned; also check the application health endpoint, logs and monitoring. Avoid secrets in SLS files and command-line arguments.</p></div>
+<div class="automation-links"><a href="https://docs.saltproject.io/en/latest/topics/tutorials/starting_states.html" target="_blank" rel="noopener">Official Salt States tutorial ↗</a><a href="https://docs.saltproject.io/en/latest/ref/configuration/master.html" target="_blank" rel="noopener">Official Salt master configuration ↗</a><a href="https://docs.saltproject.io/en/latest/topics/tutorials/pillar.html" target="_blank" rel="noopener">Official Salt Pillar guide ↗</a></div>
+<div class="pager"><a class="btn" href="#ans-terraform">← Previous: Terraform</a><button type="button" class="complete"></button><a class="btn go" href="#ans-puppet">Next: Puppet →</a></div>
+</article>
+<article class="mission" id="ans-puppet" data-track="Automation">
+<small>🐶 Automation · mission 14 of 14</small><h2>Puppet: catalog-based configuration management</h2>
+<div class="ticket"><i aria-hidden="true">P</i><div><small>Systems engineering · compliance drift</small>Ensure every web node has the approved package, page and service configuration, with a report for each run.</div></div>
+<p><strong>How Puppet works:</strong> In the recommended primary-server/agent architecture, an agent sends facts and requests a catalog over HTTPS. The primary server compiles a node-specific catalog from manifests, modules, data and classification. The agent compares resources with the catalog, applies only the required changes, and sends a report. Puppet’s built-in certificate authority supports agent identity; new certificate requests must be reviewed and signed according to your enrollment policy.</p>
+<div class="automation-panel"><h3>Architecture · compile, apply, report</h3><p>Commit modules and environment code to a controlled repository. A Puppet primary server and its CA authenticate agents and compile catalogs from facts and classification data. Agents apply package, file and service resources in dependency order, then submit run reports for compliance and troubleshooting. Scale and protect the primary service, code deployment, CA material and report store according to the current Puppet platform guidance.</p></div>
+<p class="automation-model-note">Interactive isometric architecture: select a stage to highlight the code, primary server, CA/catalog flow and agents. Pause the model to inspect; it is an explanatory simulation, not live telemetry.</p>
+<div class="om" data-m="Git,Modules,Manifests|Puppet Primary|CA,Node facts|Catalog compiler|Agent web01,Agent web02|Resources,Reports"><ol>
+<li data-on="Git,Modules,Manifests"><b>1 · Author desired state</b>. Define reusable classes and resources in reviewed module code.</li>
+<li data-on="Puppet Primary,CA,Node facts"><b>2 · Authenticate and classify</b>. Agents submit facts and request catalogs over certificate-authenticated HTTPS.</li>
+<li data-on="Catalog compiler"><b>3 · Compile node catalog</b>. The primary server resolves classes, data and resource dependencies for that node.</li>
+<li data-on="Agent web01,Agent web02,Resources"><b>4 · Apply and reconcile</b>. Agents compare actual resources and make only needed changes; use no-op runs to preview impact.</li>
+<li data-on="Reports,Puppet Primary,Agent web01,Agent web02"><b>5 · Audit and improve</b>. Review per-node reports, failures and drift; fix the code and deploy through controlled environments.</li>
+</ol></div>
+<h3>Practical example · reusable NGINX web-server class</h3>
+<p>Place the class in <code>modules/profile/manifests/webserver.pp</code> and include it only for the intended nodes in the environment’s <code>manifests/site.pp</code>. Confirm the platform-specific package, service and document-root details before rollout.</p>
+<figure class="code"><figcaption><span>modules/profile/manifests/webserver.pp</span><button type="button">Copy</button></figcaption><pre>class profile::webserver {
+  package { 'nginx':
+    ensure =&gt; installed,
+  }
+
+  file { '/var/www/html/index.html':
+    ensure  =&gt; file,
+    content =&gt; "NovaMart lab web node\n",
+    require =&gt; Package['nginx'],
+  }
+
+  service { 'nginx':
+    ensure    =&gt; running,
+    enable    =&gt; true,
+    require   =&gt; Package['nginx'],
+    subscribe =&gt; File['/var/www/html/index.html'],
+  }
+}</pre></figure>
+<figure class="code"><figcaption><span>environment/manifests/site.pp · validate and preview before enforcement</span><button type="button">Copy</button></figcaption><pre>node /^web\d+$/ {
+  include profile::webserver
+}
+
+# From a trusted Puppet control repository:
+puppet parser validate modules/profile/manifests/webserver.pp
+
+# On the primary server, inspect and approve only known certificate requests:
+puppetserver ca list
+puppetserver ca sign --certname web01.lab.example
+
+# On the enrolled canary agent, preview then enforce:
+puppet agent --test --noop
+puppet agent --test</pre></figure>
+<div class="automation-panel"><h3>Choose the right automation layer</h3>
+<div class="t" role="region" aria-label="Automation tool comparison" tabindex="0"><table class="automation-compare"><thead><tr><th>Tool</th><th>Best-fit scope</th><th>Control pattern</th><th>Typical use</th></tr></thead><tbody>
+<tr><td>Terraform</td><td>Cloud and platform resources</td><td>Plan and approval, then provider APIs and state</td><td>Create networks, instances, storage and managed services.</td></tr>
+<tr><td>Ansible</td><td>Orchestration and configuration tasks</td><td>Agentless control node over SSH/WinRM</td><td>Run explicit deployment, patch or configuration playbooks.</td></tr>
+<tr><td>Salt</td><td>Fleet remote execution, events and desired states</td><td>Master/minion messaging; Salt SSH is a separate mode</td><td>Target fleets, react to events and apply SLS states.</td></tr>
+<tr><td>Puppet</td><td>Ongoing node configuration and compliance</td><td>Primary server compiles catalogs; agents apply and report</td><td>Continuously reconcile managed resources on enrolled nodes.</td></tr>
+</tbody></table></div>
+<p>These tools can complement one another, but assign a clear owner to each resource. Do not let multiple controllers manage the same file, package or cloud object with conflicting desired state.</p>
+</div>
+<div class="automation-links"><a href="https://help.puppet.com/core/current/Content/PuppetCore/architecture.htm" target="_blank" rel="noopener">Official Puppet architecture ↗</a><a href="https://help.puppet.com/core/current/Content/PuppetCore/lang_resources.htm" target="_blank" rel="noopener">Official Puppet resources guide ↗</a><a href="https://help.puppet.com/core/current/Content/PuppetCore/lang_classes.htm" target="_blank" rel="noopener">Official Puppet classes guide ↗</a></div>
+<div class="pager"><a class="btn" href="#ans-salt">← Previous: Salt</a><button type="button" class="complete"></button><a class="btn go" href="#ocp">Next learning path →</a></div>
+</article>
+</template>
+<script>
+(()=>{
+ const template=document.getElementById('automation-tools');
+ const view=document.getElementById('v-ans');
+ const content=view&&view.querySelector('.track>div:last-child');
+ const side=view&&view.querySelector('.side');
+ if(!template||!content||!side||content.querySelector('#ans-terraform'))return;
+ content.insertAdjacentHTML('beforeend',template.innerHTML);
+ side.insertAdjacentHTML('beforeend','<a href="#ans-terraform">🏗️ Terraform · provisioning</a><a href="#ans-salt">🧂 Salt · fleet states</a><a href="#ans-puppet">🐶 Puppet · configuration</a>');
+ const next=document.querySelector('#ans-prod .pager .go');
+ if(next)next.href='#ans-terraform';
+ const mapCard=document.querySelector('#v-home .map a[data-t="ans"]');
+ if(mapCard){
+  mapCard.querySelector('b').textContent='Automation';
+  const labels=mapCard.querySelectorAll('small');
+  if(labels[0])labels[0].textContent='Provision and configure infrastructure';
+  if(labels[1])labels[1].textContent='14 guided missions';
+  const total=document.querySelector('[data-map-missions]');
+  if(total)total.textContent=String((parseInt(total.textContent,10)||0)+3);
+ }
+ const menu=[...document.querySelectorAll('nav .menu-group')].find(group=>group.querySelector('button')?.textContent.trim().startsWith('Automation'));
+ const dropdown=menu&&menu.querySelector('.menu-dropdown');
+ if(dropdown)dropdown.insertAdjacentHTML('beforeend','<a href="#ans-terraform">Terraform</a><a href="#ans-salt">Salt</a><a href="#ans-puppet">Puppet</a>');
+})();
+</script>
+<template id="library-cert-center">
+<div class="cert-hub">
+<span class="cert-kicker">GLOBAL CERTIFICATION STUDY CENTER · LAB-FIRST PREPARATION</span>
+<h2>Turn practical skills into exam-day confidence</h2>
+<p>Choose a role-based route, work from the current official exam objectives, then practise until you can complete the task and explain how you verified it. These guides teach transferable skills; they are not exam dumps or official training material.</p>
+<div class="cert-notice"><strong>Blueprint check:</strong> providers revise exam names, versions, domains, prerequisites and delivery rules. Before booking, open the official credential page linked in each guide, download its current objectives, and use those objectives as the final source of truth. No credential or pass is guaranteed.</div>
+<h3>Choose your certification route</h3>
+<div class="cert-paths" aria-label="Certification preparation routes">
+<a class="cert-path" href="#lib-cert-linux"><b>🐧 Linux administration</b><span>Vendor-neutral LFCS foundations and the Red Hat RHCSA (EX200) route.</span></a>
+<a class="cert-path" href="#lib-cert-ansible"><b>⚙️ Ansible automation</b><span>RHCE (EX294) preparation through repeatable, production-minded playbooks.</span></a>
+<a class="cert-path" href="#lib-cert-kubernetes"><b>☸️ Kubernetes operations</b><span>Build a foundation, then prepare for role-focused CNCF credentials.</span></a>
+<a class="cert-path" href="#lib-cert-cloud"><b>☁️ Cloud operations</b><span>Apply shared operations skills to a current AWS or Microsoft Azure exam.</span></a>
+<a class="cert-path" href="#lib-cert-security"><b>🛡️ Cybersecurity</b><span>Connect security fundamentals, risk decisions and practical response.</span></a>
+<a class="cert-path" href="#lib-cert-nutanix"><b>🟣 Nutanix infrastructure</b><span>Prepare for a current Nutanix role-based certification using safe cluster operations.</span></a>
+<a class="cert-path" href="#lib-cert-docker"><b>🐳 Docker and containers</b><span>Practise container workflows and map them to currently available credentials.</span></a>
+<a class="cert-path" href="#lib-cert-vmware"><b>🖥️ VMware infrastructure</b><span>Prepare across vSphere operations and the current Broadcom VMware certification track.</span></a>
+<a class="cert-path" href="#lib-cert-git"><b>🌿 Git and GitHub</b><span>Practise version control and check the active GitHub credential objectives.</span></a>
+<a class="cert-path" href="#lib-cert-jenkins"><b>🔁 Jenkins CI/CD</b><span>Build pipeline skills and understand the limits of Jenkins-specific certification claims.</span></a>
+<a class="cert-path" href="#lib-cert-satellite"><b>🛰️ Red Hat Satellite</b><span>Prepare for enterprise content, Capsule and patch lifecycle operations.</span></a>
+<a class="cert-path" href="#lib-cert-mlm"><b>🦎 SUSE Multi-Linux Manager</b><span>Practise channels, Proxies, client registration and controlled patching.</span></a>
+<a class="cert-path" href="#lib-cert-itil"><b>🧭 ITIL service management</b><span>Prepare for the current Foundation version and apply service practices to real incidents.</span></a>
+<a class="cert-path" href="#lib-cert-terraform"><b>🏗️ Terraform / IaC</b><span>Study the current HashiCorp exam objectives and practise safe infrastructure changes.</span></a>
+</div>
+<h3>A repeatable study loop</h3>
+<div class="cert-flow">
+<div><b>1 · Read the objectives</b><span>Turn every objective into a task you can demonstrate in a clean lab.</span></div>
+<div><b>2 · Build the skill</b><span>Practise with documentation, then repeat without a walkthrough.</span></div>
+<div><b>3 · Test under pressure</b><span>Use timed scenarios and record errors, not just your score.</span></div>
+<div><b>4 · Verify and explain</b><span>Prove the result persists, survives failure, and meets the requirement.</span></div>
+</div>
+<p><strong>How to use this library:</strong> open a guide below, follow its linked lessons, and keep a personal objective tracker. Exam delivery, allowed resources and scoring differ by provider; practise under the rules published for your specific exam.</p>
+</div>
+<h2>🌐 Certification study guides</h2>
+<details class="cert-module" id="lib-cert-roadmap"><summary>Build a realistic 8-week certification plan</summary>
+<p>Start with a job task you want to prove, not a badge list. Select one target exam, check its current prerequisites and renewal policy, and save the exam objectives with the publication date. Translate every objective into a small lab task with a pass condition. If you cannot perform and verify it from a fresh starting state, it is not exam-ready yet.</p>
+<div class="t"><table class="cert-plan"><thead><tr><th>Week</th><th>Focus</th><th>Evidence to keep</th></tr></thead><tbody>
+<tr><td>1</td><td>Read the official blueprint; baseline each objective as green, yellow or red.</td><td>Objective tracker and a disposable lab plan.</td></tr>
+<tr><td>2–3</td><td>Learn weak fundamentals and complete guided lessons for the selected role.</td><td>Short notes, command references and working configurations.</td></tr>
+<tr><td>4–5</td><td>Repeat hands-on tasks from clean state; practise recovery and troubleshooting.</td><td>Timed lab results, verification commands and mistakes log.</td></tr>
+<tr><td>6</td><td>Combine objectives into realistic multi-step scenarios.</td><td>One end-to-end run with no copied solution.</td></tr>
+<tr><td>7</td><td>Take an official or reputable practice assessment; review every missed concept.</td><td>Weak-objective list and corrected lab evidence.</td></tr>
+<tr><td>8</td><td>Recheck the blueprint, exam rules, system requirements and logistics; taper and rest.</td><td>Readiness decision based on repeatable performance, not one score.</td></tr>
+</tbody></table></div>
+<h3>How do I know when to book?</h3>
+<p>Book only when you can complete the objectives repeatedly in the exam’s expected format, explain your troubleshooting choices, and recover from mistakes without relying on a memorized answer. If practice scores are high but you cannot reproduce the lab from scratch, keep practising. Never use stolen questions or dumps: they do not build competence and may violate exam policies.</p>
+<div class="cert-answer"><strong>Scenario question:</strong> You have one week left and repeatedly miss storage and networking tasks. What should you do?<br><strong>Model answer:</strong> Map each miss to the official objective, reproduce the failure in a disposable lab, practise the fix and its verification, then repeat under time limits. Reduce time spent rereading mastered material. If the weak areas remain unreliable, reschedule rather than treating a single mock score as proof of readiness.</div>
+</details>
+<details class="cert-module" id="lib-cert-linux"><summary>Linux administration: LFCS and RHCSA (EX200)</summary>
+<p><strong>Who this route suits:</strong> administrators who need demonstrable Linux command-line, storage, services, networking and security skills. LFCS is a Linux Foundation credential; RHCSA validates core administration on Red Hat Enterprise Linux. Both are hands-on in nature, but their environments and published objectives are not interchangeable.</p>
+<h3>Prepare against the right system</h3>
+<ul><li>For RHCSA, use a supported RHEL release and its current EX200 objectives. This library’s RHCSA chapters use RHEL-family commands; the earlier Ubuntu foundations are useful for Linux concepts but are not a substitute for RHEL practice.</li><li>For LFCS, follow the Linux Foundation’s current domain list and permitted exam environment. Practise each required skill on the distribution and tooling in the candidate guide.</li><li>Work from a clean VM snapshot. Reboot after configuring mounts, networking, services and scheduled jobs; verify the intended state still exists.</li></ul>
+<p><strong>Study map in this library:</strong> Linux foundations <a href="#lib-p1">setup</a>, <a href="#lib-p4">permissions</a>, <a href="#lib-p5">services</a>, <a href="#lib-p6">networking</a>, <a href="#lib-p7">LVM</a>; RHCSA objective practice <a href="#lib-p11">guide</a>, <a href="#lib-p18">storage</a>, <a href="#lib-p20">networking</a>, <a href="#lib-p22">firewall and SELinux</a>. Use the commands appropriate to your exam distribution.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A new XFS volume must mount at <code>/web</code> after every reboot. It works once with <code>mount</code>, but disappears after restart. How do you make the configuration reliable?</p>
+<p><strong>Model answer:</strong> Identify the correct device with <code>lsblk -f</code> and <code>blkid</code>; do not assume device names remain stable. Create the filesystem only if the disk is confirmed empty, create <code>/web</code>, and add an <code>/etc/fstab</code> entry using the filesystem UUID and type. Run <code>mount -a</code> before rebooting, inspect <code>findmnt /web</code> and <code>df -h /web</code>, then reboot and verify again. If it fails, inspect the mount error and correct the UUID, options or dependency instead of masking the failure.</p>
+<p><strong>Common trap:</strong> an incorrect <code>/etc/fstab</code> entry can disrupt boot. Practise recovery from the console in a snapshot lab; never experiment on a production host.</p>
+<div class="cert-links"><a href="https://www.redhat.com/en/services/certification/rhcsa" target="_blank" rel="noopener">Official Red Hat RHCSA page ↗</a><a href="https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/" target="_blank" rel="noopener">Official Linux Foundation LFCS page ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-ansible"><summary>Ansible automation: RHCE (EX294) and production playbooks</summary>
+<p><strong>Credential direction:</strong> Red Hat RHCE is the closest role-aligned route for Ansible automation in this library. Confirm that EX294 and its current objectives, Ansible version, exam environment and allowed resources are still the ones offered before booking. This is a preparation guide, not a guarantee that any specific exam objective is covered.</p>
+<p><strong>What to demonstrate:</strong> manage a host inventory, write readable playbooks, use variables and templates, control execution with handlers and conditions, protect secrets, and make repeated runs converge to the desired state. Build from a clean control node and test against multiple disposable managed hosts.</p>
+<p><strong>Study map:</strong> start with the <a href="#lib-p23">RHCE guide</a>, then build the <a href="#lib-p24">control node</a>, organize <a href="#lib-p25">project files</a>, practise <a href="#lib-p27">a two-server deployment</a>, and review <a href="#lib-p29">Ansible Vault</a>, <a href="#lib-p30">roles</a> and the <a href="#lib-p32">mock exam</a>. Also complete the site’s <a href="#ans">Ansible missions</a>.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A playbook succeeds on the first host but fails on the second because a package name and service name differ. How should the automation be designed?</p>
+<p><strong>Model answer:</strong> Confirm whether the hosts belong to genuinely different supported platforms. Keep shared desired state in a role, put platform-specific package and service names in appropriately scoped variables, and select them from reliable inventory facts or explicit group variables. Use handlers to restart only after a relevant configuration change, protect secrets with the approved vault mechanism, and run syntax checks plus a test on each platform. Run the playbook twice: the second run should report no unintended changes. Do not hide the failure with a blanket ignore-errors rule.</p>
+<p><strong>Readiness check:</strong> Can you explain why a task is idempotent, which hosts it targets, where each variable comes from, and how you would safely recover from a failed rollout?</p>
+<div class="cert-links"><a href="https://www.redhat.com/en/services/certifications" target="_blank" rel="noopener">Official Red Hat certification catalog ↗</a><a href="https://docs.ansible.com/ansible/latest/" target="_blank" rel="noopener">Official Ansible documentation ↗</a><a href="#ans">Open Ansible learning path ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-kubernetes"><summary>Kubernetes: foundation, CKA and CKAD preparation</summary>
+<p><strong>Choose by role:</strong> use a foundational credential to validate shared cloud-native vocabulary; choose CKA for cluster administration or CKAD for application design and delivery. These credentials and their objectives can change. Use the current CNCF/Linux Foundation candidate guide for the exact domains, Kubernetes version, allowed documentation, exam interface and rules.</p>
+<p><strong>Practise the actual work:</strong> create and inspect Pods and Deployments, expose Services, use ConfigMaps and Secrets appropriately, set resource requests and probes, understand scheduling, troubleshoot DNS and service reachability, and work with persistent storage and access controls. Administrators should also practise cluster health, node maintenance and recovery. Link each exercise to the live blueprint rather than assuming this list is exhaustive.</p>
+<p><strong>Study map:</strong> complete the site’s <a href="#k8s">Kubernetes missions</a>, review <a href="#lib-p35">Kubernetes and OpenShift</a>, and use the Linux networking and service lessons as prerequisites.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A Deployment has zero ready replicas after a new image rollout. What is the fastest safe way to diagnose it?</p>
+<p><strong>Model answer:</strong> Start with <code>kubectl get deploy,rs,pods</code> and <code>kubectl describe pod &lt;pod&gt;</code>. Read Events for scheduling or pull errors; inspect <code>kubectl logs &lt;pod&gt; --previous</code> if the container restarted. Check image name and registry access, then configuration, resource limits, probes and service endpoints as evidence indicates. Make the smallest corrective change, watch rollout status, and verify readiness and application behavior. If the change is unsafe, use the documented rollback path and confirm the prior ReplicaSet is healthy. Do not delete resources blindly before collecting the evidence.</p>
+<div class="cert-links"><a href="https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/" target="_blank" rel="noopener">Official CKA page and objectives ↗</a><a href="https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/" target="_blank" rel="noopener">Official CKAD page and objectives ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-cloud"><summary>Cloud operations: prepare for a current AWS or Azure role exam</summary>
+<p>Cloud exam names and role definitions evolve. Pick a current credential from the provider’s certification catalog, then study its live objectives. For an operations or administrator role, build understanding of identity and least privilege, network paths, compute, storage, monitoring, backup/recovery, reliability and cost controls. Learn the provider’s terminology and console/CLI, but practise the underlying troubleshooting method too.</p>
+<p><strong>Study map:</strong> use <a href="#lib-e5">AWS and hybrid cloud</a>, the <a href="#lib-p38">disaster recovery</a> and <a href="#lib-p39">monitoring and RCA</a> lessons, then connect the concepts to the site’s <a href="#vm">VMware</a>, <a href="#linux">Linux</a> and <a href="#ans">automation</a> paths. Use a personal sandbox, set a budget alert first, avoid real customer data, and remove billable resources when finished.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A cloud VM is running but cannot be reached over HTTPS. What do you check before changing rules?</p>
+<p><strong>Model answer:</strong> Verify the correct account, subscription, region, VM state and destination address. Trace the route from client to subnet: public/private address and gateway, route table, provider firewall/security group, network ACL or equivalent, and operating-system firewall. Confirm the service is listening on the expected port, DNS resolves to the intended address, and return traffic is allowed. Use flow logs or health diagnostics if available. Change only the layer supported by evidence, keep the rule least-privileged, then test from the expected source and review logs. Check for cost and exposure before leaving a lab running.</p>
+<div class="cert-links"><a href="https://aws.amazon.com/certification/" target="_blank" rel="noopener">Official AWS certification catalog ↗</a><a href="https://learn.microsoft.com/credentials/certifications/azure-administrator/" target="_blank" rel="noopener">Official Microsoft Azure Administrator page ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-security"><summary>Cybersecurity: Security+ foundations and security operations</summary>
+<p>Use the current CompTIA Security+ exam version and its official objectives; the provider may offer more than one version during a transition. Build a foundation in threats, identity, secure configuration, network and application controls, incident response, governance and risk. Then deepen operations skills with the site’s <a href="#sec">VAPT &amp; Security missions</a>, <a href="#lib-p37">vulnerability management</a>, <a href="#lib-e4">security monitoring</a> and <a href="#lib-p40">safe AI use</a>. Advanced Kubernetes security credentials are a separate path; verify current prerequisites before booking.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A scanner reports a critical vulnerability on a public-facing server, but the service owner says the component is unused. How do you handle the finding?</p>
+<p><strong>Model answer:</strong> Validate the asset, component, version and evidence; determine whether the vulnerable code path is present and reachable, and check the vendor advisory and exploit context. Assess internet exposure, business criticality, known exploitation, compensating controls and service-owner evidence. Assign an accountable owner and deadline under policy. If the component is unnecessary, remove it through change control and verify removal; otherwise apply a tested fix or approved mitigation. Rescan or collect equivalent evidence, document any time-limited exception, and close only after validation. A scanner severity alone is not proof of exploitability, but uncertainty is not a reason to ignore an exposed critical asset.</p>
+<div class="cert-links"><a href="https://www.comptia.org/en-us/certifications/security/" target="_blank" rel="noopener">Official CompTIA Security+ versions and objectives ↗</a><a href="#sec">Open VAPT &amp; Security learning path ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-nutanix"><summary>Nutanix infrastructure: NCP-MCI and cluster operations</summary>
+<p><strong>Credential direction:</strong> Nutanix University offers role-based technical certifications, including the Nutanix Certified Professional - Multicloud Infrastructure (NCP-MCI). Use Nutanix’s current certification catalog and exam objectives to confirm the active level, product release, exam format and any prerequisites; do not assume a Community Edition lab matches every enterprise exam feature.</p>
+<p><strong>What to practise:</strong> understand AHV, Controller VMs (CVMs), Prism, storage pools and containers, data resiliency, networking, VM lifecycle, alerts, capacity and maintenance workflows. Be able to explain how a failure affects availability and what evidence you would collect before changing the cluster.</p>
+<p><strong>Study map:</strong> work through the site’s <a href="#nutanix-start">architecture</a>, <a href="#nutanix-plan">lab planning</a>, <a href="#nutanix-cluster">cluster validation</a>, <a href="#nutanix-storage">storage and resiliency</a>, <a href="#nutanix-ops">operations simulation</a>, and <a href="#nutanix-protect">protection and recovery</a>. Finish at the <a href="#nutanix-ready">readiness gate</a>; it distinguishes a learning lab from production operations.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> Prism reports a host or CVM health alert while workloads are running. What do you check before attempting recovery or maintenance?</p>
+<p><strong>Model answer:</strong> Establish which workloads and users are affected, then inspect Prism alerts and recent tasks, <code>cluster status</code>, <code>ncli cluster info</code>, and the supported NCC health checks. Confirm the affected host/CVM state, storage health, remaining capacity and data-resiliency status. Correlate timestamps with recent changes and review the platform’s supported recovery procedure. Do not power off CVMs or restart multiple nodes as a first response. Restore cluster health and redundancy, verify workload and data protection, then plan any remaining maintenance through the documented workflow. In a Community Edition lab, keep the exercise isolated and do not treat simulated results as production evidence.</p>
+<div class="cert-links"><a href="https://www.nutanix.com/support-services/training-certification/certifications" target="_blank" rel="noopener">Official Nutanix certification catalog ↗</a><a href="https://www.nutanix.com/certification-paths" target="_blank" rel="noopener">Nutanix certification pathfinder ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-docker"><summary>Docker and containers: skills, exam alignment and safe operations</summary>
+<p><strong>Important certification note:</strong> this guide prepares practical Docker skills, but it does not claim that the Docker Certified Associate (DCA) exam is currently available. Docker’s former certification URL did not resolve when checked. Verify an exam and booking route directly with the credential owner before paying; treat third-party DCA listings as unverified unless Docker confirms them.</p>
+<p><strong>Portable certification route:</strong> container fundamentals support role-based credentials such as CNCF/Linux Foundation CKA or CKAD, but those exams cover broader Kubernetes administrator or application-developer objectives—not a Docker-only syllabus. Use the official current objectives linked in the <a href="#lib-cert-kubernetes">Kubernetes guide</a>.</p>
+<p><strong>What to practise:</strong> image layers and tags, build contexts and <code>.dockerignore</code>, registry authentication, container processes and exit codes, ports and networks, bind mounts versus named volumes, Compose, resource limits, non-root users, image scanning and safe upgrades. Be ready to explain the difference between an image and a running container, and where persistent data lives.</p>
+<p><strong>Study map:</strong> complete <a href="#docker-install">installation</a>, <a href="#docker-build">image builds</a>, <a href="#docker-net">networking and volumes</a>, <a href="#docker-compose">Compose</a>, <a href="#docker-ship">shipping and hardening</a>, and <a href="#docker-incident">incident troubleshooting</a>; then review <a href="#lib-p34">Containers with Docker</a>.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A Compose service exits with code 1 after a release, and the application stores important data. How do you diagnose and recover without losing that data?</p>
+<p><strong>Model answer:</strong> Record the service and deployment change, then inspect <code>docker compose ps -a</code>, <code>docker compose logs --tail=100 &lt;service&gt;</code>, and <code>docker inspect &lt;container&gt;</code> for the exit state, health and mounts. Compare the rendered Compose configuration and image digest with the last known-good release. Check the entrypoint, environment/configuration, file permissions, dependency reachability and health check based on the logs. Confirm the data is on the expected named volume or external store before recreating anything; never use <code>docker compose down -v</code> as a casual rollback. Correct the smallest cause, roll back the image/config if needed, and verify service health and persisted records.</p>
+<div class="cert-links"><a href="https://docs.docker.com/" target="_blank" rel="noopener">Official Docker documentation ↗</a><a href="#lib-cert-kubernetes">See active Kubernetes credential routes ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-vmware"><summary>VMware by Broadcom: vSphere and Cloud Foundation operations</summary>
+<p><strong>Choose the current track:</strong> Broadcom’s VMware certification program changes with product names and releases. Start at its live catalog, choose the credential aligned to your role and deployed platform (for example, virtualization administration or VMware Cloud Foundation), and study that exam’s current blueprint. Do not rely on an older VCP exam code or vSphere release objective without checking the candidate guide.</p>
+<p><strong>What to practise:</strong> ESXi and vCenter architecture, host and cluster configuration, vSwitches and distributed networking, datastores and storage policy, VM templates, HA/DRS behavior, permissions, alarms, backup/restore, lifecycle management, patch sequencing and evidence-based troubleshooting. Understand which operations are safe from vCenter and when host-level recovery is required.</p>
+<p><strong>Study map:</strong> follow this site’s <a href="#vm-start">starting architecture</a>, <a href="#vm-design">design</a>, <a href="#vm-esxi">ESXi</a>, <a href="#vm-vcenter">vCenter</a>, <a href="#vm-network">networking</a>, <a href="#vm-storage">storage</a>, <a href="#vm-ha">HA and DRS</a>, <a href="#vm-backup">backup</a>, <a href="#vm-patch">patching</a>, and <a href="#vm-ready">readiness gate</a>.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A VM loses network connectivity after moving to another ESXi host. What is your diagnostic sequence?</p>
+<p><strong>Model answer:</strong> Confirm the impact and recent task/event history, then check that the VM network adapter is connected and still attached to the intended port group. Compare the source and destination host’s virtual-switch or distributed-switch membership, VLAN configuration, uplink state and physical switch trunk. Verify the guest IP, route, DNS and firewall, and test from the correct network segment. Use host and vCenter network views or supported <code>esxcli</code> inspection commands to gather evidence before changing settings. Correct the specific mismatch, test reachability and application health, then document the affected hosts and prevention step. Do not disable security controls or change VLANs broadly to make one ping succeed.</p>
+<div class="cert-links"><a href="https://www.broadcom.com/support/education/vmware/certification" target="_blank" rel="noopener">Official Broadcom VMware certification catalog ↗</a><a href="#vm">Open VMware learning path ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-git"><summary>Git and GitHub: version-control fundamentals and credential alignment</summary>
+<p><strong>Credential direction:</strong> plain Git is a foundational tool rather than a single universal vendor credential. GitHub publishes its own certification offerings and learning paths; check the live GitHub Learn catalog for credentials currently available and their objectives. A GitHub credential validates GitHub platform knowledge, not every Git implementation or a separate Jenkins skill.</p>
+<p><strong>What to practise:</strong> inspect a diff before committing, create focused branches, resolve merge conflicts, use remotes and tags, review pull requests, protect the default branch, and distinguish safe shared-history corrections from local cleanup. Know the consequences of <code>revert</code> versus rewriting a shared branch, and treat secrets committed to Git as exposed until rotated.</p>
+<p><strong>Study map:</strong> start with <a href="#git-start">Git setup and the first commit</a>, continue through <a href="#lib-p33">safe collaboration</a>, then practise the site’s <a href="#git-jenkins">CI/CD integration</a> and <a href="#git-ops">production Jenkins operations</a>.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A secret was committed to a branch that has already been merged and shared. Is deleting the file or reverting the commit enough?</p>
+<p><strong>Model answer:</strong> No. Treat the credential as compromised and revoke or rotate it immediately, then check its access logs and scope. Remove it from the current source and use the organization’s approved history-cleanup process if required; rewriting shared history needs coordination and does not replace rotation. Add prevention such as secret scanning and protected-branch checks, then verify the replacement secret is stored in an approved secret manager and never embedded in a commit or build log.</p>
+<div class="cert-links"><a href="https://learn.github.com/certifications" target="_blank" rel="noopener">Official GitHub certifications and learning ↗</a><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Official Pro Git book ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-jenkins"><summary>Jenkins: CI/CD engineering and certification status</summary>
+<p><strong>Credential note:</strong> Jenkins skills are widely used, but I could not verify a current Jenkins Project-issued certification or booking route from the official Jenkins documentation. Treat third-party Jenkins exam or badge claims as provider-specific, not as an official Jenkins credential, unless Jenkins and the named issuer confirm the current program.</p>
+<p><strong>What to practise:</strong> keep a <code>Jenkinsfile</code> in version control; configure agents, stages, test and artifact handling; bind least-privilege credentials without printing them; make deployments repeatable; and use reviews, approvals and health checks for production. Learn plugin and controller lifecycle, RBAC, backup/restore, shared libraries and how to diagnose a failed build from its cause and logs.</p>
+<p><strong>Study map:</strong> use <a href="#git-jenkins">Install Jenkins</a>, <a href="#git-ops">Run Jenkins like production</a>, <a href="#lib-n6">Jenkins pipelines</a> and the site’s <a href="#git">Git &amp; Jenkins learning path</a>. GitHub Actions certifications are a different product and should not be presented as proof of Jenkins expertise.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A pipeline deploys the same release twice after a retry, and a credential appears in the console output. What are the immediate and lasting fixes?</p>
+<p><strong>Model answer:</strong> Revoke or rotate the exposed credential first and review its use. Stop uncontrolled retries or concurrent deploys, identify the triggering build and target environment, and verify the actual release state before retrying. Move credentials into Jenkins Credentials or an approved secret manager, scope them to the smallest job and use safe binding so secrets are not interpolated into logs. Make the deployment idempotent, add an explicit approval/environment gate where required, and verify the deployed version and health after one controlled run. Masking output alone does not undo a leak.</p>
+<div class="cert-links"><a href="https://www.jenkins.io/doc/" target="_blank" rel="noopener">Official Jenkins documentation ↗</a><a href="https://www.jenkins.io/doc/book/pipeline/" target="_blank" rel="noopener">Official Jenkins Pipeline guide ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-satellite"><summary>Red Hat Satellite: certification alignment and fleet lifecycle</summary>
+<p><strong>Credential status:</strong> this guide develops Red Hat Satellite administration skills, but an older Satellite-focused exam reference such as EX403 should not be assumed active. I could not verify a current Satellite-specific booking page. Check Red Hat’s live certification catalog and current role objectives before choosing an exam; do not buy an exam based only on a legacy code or course page.</p>
+<p><strong>What to practise:</strong> repository and manifest synchronization, lifecycle environments, Content Views and versions, publishing and promotion, activation keys, host groups, Capsule capacity and content sources, errata, remote execution, patch waves, reporting, backup and upgrades. Be able to trace a host’s content from upstream repository through the Satellite/Capsule path to the installed package.</p>
+<p><strong>Study map:</strong> follow <a href="#lifecycle-satellite-architecture">Satellite architecture and Capsule</a> and <a href="#lifecycle-satellite-patching">repositories, Content Views and patch waves</a>. Treat exact commands, sizing, ports and supported upgrade sequences as release-specific; use the current official documentation for the installed Satellite release.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A RHEL host does not see an erratum that was synchronized into Satellite. What do you investigate before running a direct package update?</p>
+<p><strong>Model answer:</strong> Confirm the host is registered to the intended organization and environment. Check that the required repository synchronized successfully, the correct Content View version was published and promoted, and the host’s activation key/content assignment points to that version. Verify the Capsule or content source is healthy and synchronized, then refresh the host’s view and confirm the erratum applies to its installed package and OS release. If it is still missing, inspect metadata, repository filters and host status. Patch a non-production pilot through the managed workflow and verify the package, services and action history before expanding; do not bypass content controls to make a single host appear patched.</p>
+<div class="cert-links"><a href="https://www.redhat.com/en/services/certifications" target="_blank" rel="noopener">Official Red Hat certification catalog ↗</a><a href="https://docs.redhat.com/en/documentation/red_hat_satellite/" target="_blank" rel="noopener">Official Red Hat Satellite documentation ↗</a><a href="#lifecycle-satellite-architecture">Open Satellite learning path ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-mlm"><summary>SUSE Multi-Linux Manager: certification alignment and fleet operations</summary>
+<p><strong>Credential status:</strong> SUSE maintains a live exam catalog with product and skill-level filters. Before booking, confirm the selected exam’s current blueprint explicitly matches your goal; this guide does not claim that a dedicated Multi-Linux Manager exam is currently offered. Product names, client support and exam versions evolve, so use the documentation for the release you are studying.</p>
+<p><strong>What to practise:</strong> distinguish the management Server, site Proxy and clients; configure products and repositories; assign base and child channels; use activation keys for repeatable registration; understand Salt connectivity and client support; schedule patch actions; reconcile failures and reboot needs; and plan Server, Proxy and client upgrades separately.</p>
+<p><strong>Study map:</strong> complete <a href="#lifecycle-mlm-architecture">MLM architecture and Proxy</a> and <a href="#lifecycle-mlm-patching">repositories, channels, client patches and upgrades</a>. The lessons reference MLM 5.2; compare every task with the current supported release’s official guide and candidate objectives.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A client is online in the console but receives the wrong package version during a patch window. What is your safe diagnostic sequence?</p>
+<p><strong>Model answer:</strong> Verify the client’s OS release, architecture, registration state, organization and assigned base/child channels. Check the activation-key defaults and any later channel changes, then confirm the intended product/repository synchronized and the correct package version is available. Trace whether the client uses the expected Proxy and whether its content cache and Salt connectivity are healthy. Preview the target package/action on a small pilot, review dependencies and reboot behavior, then schedule the approved action. Afterward verify the installed version, service health and per-client action result; investigate failures before widening the wave. Do not point production clients at an arbitrary upstream repository to work around a channel mismatch.</p>
+<div class="cert-links"><a href="https://www.suse.com/training/exam/" target="_blank" rel="noopener">Official SUSE certification exam catalog ↗</a><a href="https://documentation.suse.com/multi-linux-manager/5.2/en/docs/" target="_blank" rel="noopener">Official SUSE Multi-Linux Manager 5.2 documentation ↗</a><a href="#lifecycle-mlm-architecture">Open MLM learning path ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-itil"><summary>ITIL service management: Foundation and practical operations</summary>
+<p><strong>Choose the current exam version first:</strong> PeopleCert’s catalog currently lists both ITIL (Version 5) and ITIL 4 offerings. Confirm the exact Foundation exam, syllabus, prerequisites, exam format and voucher version before studying or booking. This guide teaches durable service-management reasoning; it is not an official syllabus or a substitute for the candidate’s current objective list.</p>
+<p><strong>Core concepts to understand:</strong> how services co-create value; products, service offerings and relationships; governance and continual improvement; the service value system and its activities; and how practices support outcomes. ITIL 4 materials describe four dimensions (organizations and people, information and technology, partners and suppliers, and value streams and processes) and guiding principles. For a Version 5 exam, map each of these ideas to the Version 5 syllabus instead of assuming every term or weighting stayed unchanged.</p>
+<p><strong>Operational practices to compare:</strong> incident management restores service quickly; problem management investigates causes and reduces recurrence; change enablement assesses and authorizes risk; service request management handles agreed standard requests; monitoring and event management detects and interprets signals; and continual improvement uses evidence to prioritize better outcomes. Practices work together, but they are not interchangeable ticket labels.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A payment service is down for many users, and the same symptom has happened twice this month. Should the team wait for a root-cause report before restoring the service?</p>
+<p><strong>Model answer:</strong> No. Record impact and urgency, communicate through the service desk, and use incident management to restore service or provide a safe workaround as quickly as possible. Link related incidents and open or update a problem record to investigate the recurring cause, preserve evidence and document a known error/workaround if appropriate. If the permanent fix changes production, assess risk, obtain the right change authorization, test and schedule it, then verify service health and review the outcome. Restoring service and preventing recurrence are related but distinct outcomes.</p>
+<p><strong>Study technique:</strong> make a one-page comparison table for each practice: purpose, trigger, owner/roles, inputs, outputs, measures and handoffs. Practise explaining why a response fits the scenario and what outcome proves it worked; avoid memorizing a process as a rigid sequence when the question tests value and context.</p>
+<div class="cert-links"><a href="https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1" target="_blank" rel="noopener">Official PeopleCert ITIL versions and qualifications ↗</a></div>
+</details>
+<details class="cert-module" id="lib-cert-terraform"><summary>Terraform and Infrastructure as Code: HashiCorp certification preparation</summary>
+<p><strong>Credential direction:</strong> HashiCorp currently lists Terraform Associate as its foundational certification, alongside professional and advanced options. The Associate study material is versioned (the current guide is 004 at the time of this update); check the live certification page for the version, product releases, objectives, eligibility and exam format that apply when you register.</p>
+<p><strong>Build objective-level fluency:</strong> explain IaC benefits and the Terraform workflow; understand providers, resources and data sources; author variables, outputs, expressions and modules; initialize, validate, plan, apply and destroy; understand state, workspaces and backends; interpret drift; and protect state and secrets. Review the current HashiCorp objective list for newer topics such as HCP Terraform workspaces/projects, ephemeral values, write-only arguments and lifecycle conditions rather than relying on an older course.</p>
+<p><strong>Study map:</strong> start with this library’s <a href="#lib-p36">Infrastructure as Code lab</a>, practise reviewing code with <a href="#lib-p33">Git collaboration</a>, and use <a href="#ans">Ansible</a> to understand how configuration management complements infrastructure provisioning. Run labs only in a disposable account or local environment; set budget limits and never commit credentials, state files or plans containing sensitive values.</p>
+<h3>Exam-style scenario with a worked answer</h3>
+<p><strong>Question:</strong> A Terraform plan proposes replacing a production database, even though the request was only to add a tag. What should the engineer do?</p>
+<p><strong>Model answer:</strong> Do not apply the plan. Confirm the intended workspace, backend, account/region, provider and module versions, and inspect the full plan to identify which attribute forces replacement. Check configuration changes, provider behavior, state freshness and out-of-band drift; compare with the approved change request and a known-good plan. Ask for peer review and resolve the cause or split the unrelated change before generating a fresh plan. Use state inspection and locking through the supported workflow; do not manually edit or delete state to make the diff disappear. Apply only a reviewed plan that matches the intended change, then verify the resource and record the result.</p>
+<p><strong>Readiness check:</strong> Can you explain what state contains, why remote state needs access control and locking, what a plan will change, how modules receive inputs, and why a successful <code>terraform apply</code> is not by itself proof that the service is healthy?</p>
+<div class="cert-links"><a href="https://developer.hashicorp.com/certifications/terraform-associate" target="_blank" rel="noopener">Official Terraform Associate exam and objectives ↗</a><a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004" target="_blank" rel="noopener">Official Associate 004 study path ↗</a><a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004" target="_blank" rel="noopener">Official Associate 004 objective list ↗</a></div>
+</details>
+</template>
+<script>
+(()=>{
+ const template=document.getElementById('library-cert-center');
+ const intro=document.querySelector('#v-library h1+p');
+ if(template&&intro)intro.insertAdjacentHTML('afterend',template.innerHTML);
+})();
+</script>
 <script>
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -4024,6 +4465,8 @@ header nav a:hover::after{opacity:.7;transform:scaleX(1)}
 #v-home .map>a[href="#library"]{grid-template-rows:56px auto minmax(52px,auto) 1fr auto}
 #v-home .map>a[href="#library"] small:nth-of-type(2){grid-row:4}
 #v-home .map>a[href="#library"]::after{content:"↗"}
+#v-home .map>a[href="#lib-cert-itil"]{--c:#47d6c8;grid-template-rows:56px auto minmax(52px,auto) 1fr auto}
+#v-home .map>a[href="#lib-cert-itil"] small:nth-of-type(2){grid-row:4}
 @media(max-width:1100px){#v-home .map{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){#v-home .map-intro{grid-template-columns:minmax(0,1fr);gap:18px}#v-home .map-stats{grid-template-columns:repeat(4,minmax(0,1fr));min-width:0}#v-home .map-stats>div{min-height:60px}}
 @media(max-width:700px){#v-home .map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#v-home .map>a{min-height:220px;padding:15px;gap:8px 7px}#v-home .map-state{font-size:.52rem;letter-spacing:.035em;padding:5px 6px}#v-home .map-intro{margin-top:24px;padding:20px}}
